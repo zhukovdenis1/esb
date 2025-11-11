@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Modules\Admin\SimpleExampleTemplate\Http\Requests\SimpleExample;
+
+
+use App\Requests\BaseSortRequest;
+
+class SortSimpleExampleRequest extends BaseSortRequest
+{
+    protected array $sortableFields = [
+        'id',
+        'name',
+        'updated_at',
+        'created_at',
+    ];
+
+    public function rules(): array
+    {
+        return array_merge(parent::rules(), [
+            'id' => 'nullable|integer',
+            'name' => 'nullable|string|max:255',
+        ]);
+    }
+}
